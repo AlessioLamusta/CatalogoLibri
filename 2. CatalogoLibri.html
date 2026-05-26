@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catalogo Libri</title>
+    <style>
+
+        /* Mobile first */
+
+        #filtro {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding-block: 10px;
+            gap: 5px;
+            background-color: #1a6a85;
+            font-size: 25px;
+        }
+
+        #filtro select,
+        #filtro button {
+            padding: 5px;
+            border: 1px solid #259fc7;
+            background-color: #ffffff;
+            color: #1a6a85;
+            outline: none;
+            font-size: 18px;
+        }
+
+        p#intro {
+            padding: 15px;
+            margin: 0;
+            color: #414141;
+            background-color: rgb(229, 229, 229);
+            margin: 20px auto;
+            border-radius: 5px;
+            box-shadow: 0px 5px 10px #00000048;
+        }
+
+        p#intro a {
+            color: #1c7d9d;
+        }
+
+        section#catalogo {
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            background-color: #cdcdcd;
+            padding-bottom: 50px;
+        }
+
+        section#catalogo h2 {
+            color: #ffffff;
+            padding: 5px;
+            background-color: #1e8cb1b6;
+        }
+
+        ul#lista_catalogo {
+            width: 80%;
+            display: flex;
+            list-style: none;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            margin: 0;
+            padding: 0;
+            gap: 30px;
+        }
+
+        ul#lista_catalogo li {
+            padding: 20px;
+            width: 100%;
+            background-color: #ffffffa2;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0px 5px 10px #00000048;
+        }
+
+        ul#lista_catalogo li div {
+            display: flex;
+            flex-direction: column;
+            width: 100%;
+            justify-content: flex-start;
+            align-items: center;
+            font-size: 18px;
+        }
+
+
+
+        li b {
+            color: #1a6a85;
+        }
+
+
+
+
+        form#form_aggiunta {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            background-color: #1e8cb1b6;
+        }
+
+        form#form_aggiunta h2 {
+            background-color: #ffffff;
+            padding: 5px;
+            color: #1e8cb1b6;
+            border-radius: 5px;
+        }
+
+        form#form_aggiunta fieldset {
+            border: none;
+            width: 75%;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start;
+            align-items: flex-start;
+        }
+
+        form#form_aggiunta fieldset label,
+        form#form_aggiunta fieldset input {
+            width: 100%;
+            font-size: 18px;
+        }
+
+        form#form_aggiunta fieldset label {
+            margin-bottom: 5px;
+            color: white;
+        }
+
+        form#form_aggiunta fieldset input {
+            padding: 5px;
+            outline: none;
+            border-radius: 5px;
+            border: none;
+            margin-bottom: 10px;
+            color: #5a5a5a;
+        }
+
+        form#form_aggiunta fieldset button {
+            padding: 10px;
+            padding-inline: 20px;
+            font-size: 18px;
+            border: none;
+            border-radius: 3px;
+            margin: 30px;
+            align-self: center;
+            background-color: #1e7b9a;
+            color: white;
+            transition: 0.5s ease-in-out;
+        }
+
+        form#form_aggiunta fieldset button:hover {
+            color: #1e7b9a;
+            background-color: white;
+        }
+
+        div#risposta {
+            color: white;
+            font-size: 20px;
+            margin-block: 20px;
+        }
+
+        /* Dimensioni da bloccare andando verso desktop */
+        p#intro,fieldset{
+            max-width: 500px;
+        }
+
+
+        ul#lista_catalogo li{
+            max-width: 300px;
+        }
+
+        /* Versione DASKTOP */
+        @media (min-width: 670px){
+            body{
+                font-size: 20px;
+            }
+
+            p#intro{
+                max-width: 800px;
+            }
+
+            #filtro{
+                padding-block: 30px;
+            }
+
+            #filtro select,
+            #filtro button{
+                /* width: 250px; */
+                padding: 20px;
+                font-size: 20px;
+            }
+
+            section#catalogo h2{
+                font-size: 35px;
+            }
+
+            ul#lista_catalogo{
+                justify-content: center;
+                flex-direction: row;
+                flex-wrap: wrap;
+            }
+
+            ul#lista_catalogo li{
+                flex: 0 0 600px;
+                height: 200px;
+                margin-top: 40px;
+            }
+
+            ul#lista_catalogo li div{
+                flex-direction: row;
+                gap: 5px;
+            }
+        }
+
+
+        /* Stile generale */
+
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            padding: 0;
+            margin: 0;
+            font-family: sans-serif;
+        }
+
+        header {
+            background-color: #259fc7;
+            display: flex;
+            justify-content: center;
+            height: 120px;
+            align-items: center;
+            color: #f3f3f3;
+        }
+
+        footer {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-top: auto;
+            background-color: #222;
+            height: 120px;
+            color: white;
+        }
+
+        .nascosto {
+            display: none;
+        }
+
+        form#form_aggiunta fieldset label.errore {
+            color: red;
+        }
+    </style>
+    <script type="application/javascript">
+        const json = "./libri.json";
+        let libri = [];
+        let categorie = [];
+
+        window.onload = caricaDati();
+
+        async function caricaDati() {
+            try {
+                const risposta = await fetch(json);
+                libri = await risposta.json();
+            } catch (error) {
+                alert("Si è verificato un errore:", error);
+                return;
+            };
+
+            // Controllo se ci sono libri inseriti a mano
+            const miei_libri = JSON.parse(localStorage.getItem('mieiLibri')) || [];
+            miei_libri.length == 0 ? console.log("Non ci sono libri salvati") : libri = [...libri, ...miei_libri];; //Se ci sono li aggiungo nell'array libri
+            console.table(libri);
+            const ul_catalogo = document.getElementById("lista_catalogo");
+            let html = "";
+            libri.forEach(libro => {
+                html += '<li><div class="titolo"><b>Titolo: </b><span>' + libro.titolo + '</span></div><div class="autore"><b>Autore: </b><span>' + libro.autore + '</span></div><div class="categoria"><b>Categoria: </b><span>' + libro.categoria + '</span></div></li>';
+            });
+            ul_catalogo.innerHTML = html;
+
+            // Creo anche le option del filro per categoria
+            const filtro = document.getElementById("select_filtro");
+            // Creo e nascondo il button "Annulla filtro"
+            const annulla_filtro = document.getElementById("annulla_filtro");
+            annulla_filtro.classList.add("nascosto");
+            // Azzero le categorie per i caricaDati ripetuto
+            filtro.innerHTML = '<option value="">Filtra per categoria</option>';
+            // Seleziono di base
+            filtro.options[0].selected = true;
+            // disabilita l'option "Filtra per categoria" dal select
+            filtro.addEventListener('focus', function () {
+                this.options[0].disabled = true;
+            });
+
+
+
+            categorie = [...new Set(libri.map(libro => libro.categoria))];
+            //1..map() estrae solo le categorie creando un array di stringhe
+            // 2. new Set() rimuove i duplicati automaticamente
+            // 3. [...spread] trasforma il Set nuovamente in un array
+            categorie.forEach(categoria => {
+                const option = document.createElement("option");
+                option.value = categoria;
+                option.textContent = categoria;
+                filtro.appendChild(option);
+            });
+            filtro.addEventListener("change", function () {
+                console.log("Hai filtrato per " + filtro.value);
+                annulla_filtro.classList.remove("nascosto");
+                filtraCatalogo(filtro.value);
+            })
+        }
+
+        function filtraCatalogo(categoria_scelta) {
+            const libri_categoria = libri.filter(libro => libro.categoria == categoria_scelta);
+            const ul_catalogo = document.getElementById("lista_catalogo");
+            html = "";
+            libri_categoria.forEach(libro => {
+                html += '<li><div class="titolo"><b>Titolo: </b><span>' + libro.titolo + '</span></div><div class="autore"><b>Autore: </b><span>' + libro.autore + '</span></div><div class="categoria"><b>Categoria: </b><span>' + libro.categoria + '</span></div></li>';
+            });
+            ul_catalogo.innerHTML = html;
+        }
+
+        function validaInserimentoLibro() {
+            let valido = 0;
+
+            const errori = document.querySelectorAll(".errore")
+            errori.forEach(errore => {
+                errore.classList.remove("errore");
+            });
+
+            const risposta = document.getElementById("risposta");
+            risposta.textContent = "";
+
+            const titolo = document.getElementById("titolo").value;
+            if (titolo == "") {
+                document.getElementById("lb_titolo").classList.add("errore"); //aggiungo la classe errore alla label dell'input non valido
+                valido++;
+            };
+
+            const autore = document.getElementById("autore").value;
+            if (autore == "") {
+                document.getElementById("lb_autore").classList.add("errore"); //aggiungo la classe errore alla label dell'input non valido
+                valido++;
+            };
+
+            const categoria = document.getElementById("categoria").value;
+            if (categoria == "") {
+                document.getElementById("lb_categoria").classList.add("errore"); //aggiungo la classe errore alla label dell'input non valido
+                valido++;
+            };
+
+
+
+            if (valido == 0) {
+                aggiungiLibro(titolo, autore, categoria);
+            } else {
+                risposta.textContent = "Inserisci i dati mancanti";
+            }
+        }
+
+        function aggiungiLibro(titolo, autore, categoria) {
+
+            const miei_libri = JSON.parse(localStorage.getItem('mieiLibri')) || [];
+
+
+            // 2. Creiamo il nuovo oggetto libro
+            const nuovoLibro = {
+                titolo: titolo,
+                autore: autore,
+                categoria: categoria
+            };
+
+            const tuttiILibri = [...libri, ...miei_libri];
+
+            // 3. Controlla se il titolo esiste già (ignorando maiuscole/minuscole)
+            const esisteGia = tuttiILibri.some(libro =>
+                libro.titolo.toLowerCase() === nuovoLibro.titolo.toLowerCase() && libro.autore.toLowerCase() === nuovoLibro.autore.toLowerCase() && libro.categoria.toLowerCase() === nuovoLibro.categoria.toLowerCase()
+            );
+
+            if (esisteGia) {
+                document.getElementById("risposta").textContent = "Questo libro è già presente in libreria!";
+                // Resetto i campo del form
+                document.getElementById("titolo").value = "";
+                document.getElementById("autore").value = "";
+                document.getElementById("categoria").value = "";
+            } else {
+
+                // Resetto i campo del form
+                document.getElementById("titolo").value = "";
+                document.getElementById("autore").value = "";
+                document.getElementById("categoria").value = "";
+
+                // 3. Aggiungiamo il libro all'array
+                miei_libri.push(nuovoLibro);
+
+                // 4. Salviamo l'array aggiornato nel localStorage convertendolo in stringa
+                localStorage.setItem('mieiLibri', JSON.stringify(miei_libri));
+
+                console.log("Libro aggiunto con successo!");
+                caricaDati();
+            }
+        }
+
+
+    </script>
+</head>
+
+<body>
+
+    <header>
+        <h1>Catalogo Libri</h1>
+    </header>
+    <p id="intro">
+        Di seguito un catalogo di libri che possono essere filtrati per categoria. In fondo troverete una sezione per
+        l'aggiunta di nuovi libri al catalogo <a href="#form_aggiunta">(Aggiungi Libro)</a>.<br>
+        I libri aggiunti verranno salvati nella memoria del browser.
+    </p>
+    <div id="filtro">
+        <select name="filtro" id="select_filtro">
+            <option value="">Filtra per categoria</option>
+        </select>
+        <button id="annulla_filtro" onclick="caricaDati()">Annulla filtro</button>
+    </div>
+    <section id="catalogo">
+        <h2>CATALOGO</h2>
+        <ul id="lista_catalogo">
+
+
+        </ul>
+    </section>
+    <form id="form_aggiunta">
+        <h2>Aggiungi Libro</h2>
+        <fieldset>
+            <label for="titolo" id="lb_titolo">Titolo</label>
+            <input type="text" id="titolo">
+            <label for="autore" id="lb_autore">Autore</label>
+            <input type="text" id="autore">
+            <label for="categoria" id="lb_categoria">Categoria</label>
+            <input type="text" id="categoria">
+            <button onclick="validaInserimentoLibro()">Aggiungi</button>
+        </fieldset>
+        <div id="risposta"></div>
+    </form>
+    <footer>
+        <h2>Catalogo Libri</h2>
+    </footer>
+
+</body>
+
+</html>

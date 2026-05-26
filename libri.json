@@ -1,0 +1,52 @@
+[
+    {
+        "titolo": "Il nome della rosa",
+        "autore": "Umberto Eco",
+        "categoria": "Romanzo storico"
+    },
+    {
+        "titolo": "Dune",
+        "autore": "Frank Herbert",
+        "categoria": "Fantascienza"
+    },
+    {
+        "titolo": "1984",
+        "autore": "George Orwell",
+        "categoria": "Distopia"
+    },
+    {
+        "titolo": "Cent'anni di solitudine",
+        "autore": "Gabriel García Márquez",
+        "categoria": "Realismo magico"
+    },
+    {
+        "titolo": "Il conte di Montecristo",
+        "autore": "Alexandre Dumas",
+        "categoria": "Avventura"
+    },
+    {
+        "titolo": "I pilastri della terra",
+        "autore": "Ken Follett",
+        "categoria": "Romanzo storico"
+    },
+    {
+        "titolo": "Solaris",
+        "autore": "Stanisław Lem",
+        "categoria": "Fantascienza"
+    },
+    {
+        "titolo": "Fahrenheit 451",
+        "autore": "Ray Bradbury",
+        "categoria": "Distopia"
+    },
+    {
+        "titolo": "La casa degli spiriti",
+        "autore": "Isabel Allende",
+        "categoria": "Realismo magico"
+    },
+    {
+        "titolo": "L'isola del tesoro",
+        "autore": "Robert Louis Stevenson",
+        "categoria": "Avventura"
+    }
+]
